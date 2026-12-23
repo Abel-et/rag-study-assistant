@@ -24,6 +24,9 @@ def chunk_documents(
     chunks = []
 
     for document in documents:
+
+        if 'text' not in document or 'metadata' not in document:
+            raise  ValueError("Each document must have 'text' and 'metadata' keys")
         text = document["text"].strip()
         metadata = document["metadata"]
 

@@ -36,6 +36,7 @@ def load_pdf(file_path: str) -> list[dict]:
             "text": text,
             "metadata":{
                 "source": path.name,
+                "file_type": "pdf",
                 "page": page_number,
             }
         }
