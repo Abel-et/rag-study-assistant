@@ -31,7 +31,6 @@ def load_pdf(file_path: str) -> list[dict]:
         text = page.extract_text()
         if not text.strip():
             continue
-
         document = {
             "text": text,
             "metadata":{

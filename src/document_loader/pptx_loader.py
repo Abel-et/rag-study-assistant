@@ -11,6 +11,7 @@ def load_pptx(file_path: str)-> list[dict]:
         raise ValueError(f'File {file_path} is not a .pptx file')
 
     presentation = Presentation(str(path))
+    print(type(presentation),"presentation")
     documents= []
     for slide_number, slide in enumerate( presentation.slides, start=1):
         slide_text = []
@@ -44,3 +45,4 @@ def load_pptx(file_path: str)-> list[dict]:
 
         })
     return documents
+

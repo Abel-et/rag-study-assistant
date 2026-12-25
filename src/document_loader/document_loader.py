@@ -1,6 +1,5 @@
 from pathlib import Path
 import hashlib
-from anyio.streams import file
 
 from document_loader.pdf_loader import load_pdf
 from document_loader.ppt_loader import  load_ppt
