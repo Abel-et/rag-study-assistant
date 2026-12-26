@@ -2,12 +2,11 @@ from document_loader.document_loader import  load_course_documents
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parent.parent
-course_path = PROJECT_ROOT / "data" / "courses"/"distributed_software_systems"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+course_path = PROJECT_ROOT / "data"/"courses"/"distributed_software_systems"
 
 
-
-documents = load_course_documents(course_path)
+documents = load_course_documents(str(course_path))
 
 
 

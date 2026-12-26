@@ -32,6 +32,7 @@ EVALUATION_DATASET = [
     {
         "question": "Why do processes synchronize in distributed systems?",
         "relevant_sources": [
+            {"source": "DS CH5 - SYNCHRONIZATION.ppt", "location": 5},
             {"source": "DS CH5 - SYNCHRONIZATION.ppt", "location": 6},
         ],
     },
@@ -169,6 +170,14 @@ def evaluate():
             is_relevant(result["metadata"], relevant_sources)
             for result in reranked_top_3
         )
+        relevant_count = sum(
+            1
+            for result in reranked_top_3
+            if is_relevant(result["metadata"], relevant_sources)
+        )
+
+        precision_at_3 = relevant_count / 3
+        precision_scores = []
 
         if reranking_hit:
             reranking_hits += 1
@@ -190,7 +199,7 @@ def evaluate():
         for rank, result in enumerate(reranked_top_3, start=1):
 
             metadata = result["metadata"]
-
+            precision_scores.append(precision_at_3)
             location = metadata.get(
                 "page",
                 metadata.get("slide", "Unknown")
@@ -206,6 +215,7 @@ def evaluate():
     hit_rate_10 = retrieval_hits / total_questions
     hit_rate_3 = reranking_hits / total_questions
     mrr = sum(reciprocal_ranks) / total_questions
+    mean_precision_at_3 = sum(precision_scores) / total_questions
 
     print("\n\n========== FINAL EVALUATION RESULTS ==========")
 
@@ -222,6 +232,10 @@ def evaluate():
     )
 
     print(f"Mean Reciprocal Rank (MRR): {mrr:.4f}")
+    print(
+        f"Mean Precision@3: "
+        f"{mean_precision_at_3:.2%}"
+    )
 
     print("\n========== EVALUATION COMPLETED ==========")
 

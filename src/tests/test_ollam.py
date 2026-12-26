@@ -6,4 +6,4 @@ answer = llm.generate(
     "give one practical university level example"
 )
 print("\n===== LLM RESPONSE =====")
-print(answer)
+print()

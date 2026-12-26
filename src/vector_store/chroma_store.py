@@ -89,7 +89,11 @@ class ChromaVectorStore:
     def get_collection_count(self):
         return self.collection.count()
 
-    def search(self, query_embedding, n_results: int = 3):
+    def search(self,
+               query_embedding,
+               n_results: int = 3,
+               where: dict |None = None,
+               ):
 
         total_records = self.collection.count()
 
@@ -104,9 +108,11 @@ class ChromaVectorStore:
             else query_embedding
         )
 
+
         results = self.collection.query(
             query_embeddings=[query_vector],
             n_results=n_results,
+            where = where,
             include=[
                 "documents",
                 "metadatas",
